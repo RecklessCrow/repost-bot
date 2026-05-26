@@ -1,0 +1,38 @@
+# Overrides for the docker-compose file defined in the parent folder
+
+services:
+  app:
+    build: 
+      context: .
+      target: dev
+    container_name: repost-bot-dev
+    hostname: dev
+    volumes:
+      - .:/workspace:cached
+    environment:
+      PYTHONPATH: /workspace
+    
+    # watch:
+    #   # Sync the working directory with the `/app` directory in the container
+    #   - action: sync
+    #     path: .
+    #     target: /app
+    #     # Exclude the project virtual environment
+    #     ignore:
+    #       - .venv/
+
+    #   # Rebuild the image on changes to the `pyproject.toml`
+    #   - action: rebuild
+    #     path: ./pyproject.toml
+
+  pgadmin:
+    image: dpage/pgadmin4
+    restart: always
+    environment:
+      PGADMIN_DEFAULT_EMAIL: admin@admin.com
+      PGADMIN_DEFAULT_PASSWORD: admin
+    ports:
+      - "5050:80"
+    # depends_on:
+    #   db:
+    #     condition: service_healthy

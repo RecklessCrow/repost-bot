@@ -1,0 +1,22 @@
+{
+    "python.analysis.extraPaths": [
+        "./repost_bot"
+    ],
+    "python.analysis.typeCheckingMode": "standard",
+    "ruff.configuration": "pyproject.toml",
+    "[python]": {
+        "editor.defaultFormatter": "charliermarsh.ruff",
+        "editor.formatOnSave": true,
+        "editor.codeActionsOnSave": {
+            "source.organizeImports": "explicit",
+            "source.fixAll": "explicit"
+        }
+    },
+    "cSpell.words": [
+        "asyncio",
+        "hybridproperty",
+        "phash",
+        "repost",
+        "sessionmaker"
+    ],
+}
