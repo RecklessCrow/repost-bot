@@ -22,8 +22,6 @@ class Settings(BaseSettings):
     """Discord bot token for authentication."""
     MAX_HAMMING_DISTANCE: int = 4
     """Maximum Hamming distance for considering two hashes as similar"""
-    MIN_VIDEO_MATCH_RATIO: float = 0.4
-    """Minimum ratio of matching segments for videos to be considered a match"""
     TIME_TYPE: MarkdownTimeTypeEnum = MarkdownTimeTypeEnum.RELATIVE_TIME
     """Default time format for displaying timestamps in Discord messages"""
     REQUEST_TIMEOUT: int = 15

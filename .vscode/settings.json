@@ -1,6 +1,6 @@
 {
     "python.analysis.extraPaths": [
-        "./repost_bot"
+        "./app"
     ],
     "python.analysis.typeCheckingMode": "standard",
     "ruff.configuration": "pyproject.toml",
@@ -14,9 +14,18 @@
     },
     "cSpell.words": [
         "asyncio",
+        "gifv",
+        "giphy",
+        "googleusercontent",
+        "hnsw",
         "hybridproperty",
+        "KHTML",
+        "mjpeg",
         "phash",
         "repost",
-        "sessionmaker"
+        "sessionmaker",
+        "Upserts",
+        "vcodec",
+        "vframes"
     ],
 }

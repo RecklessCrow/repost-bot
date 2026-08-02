@@ -5,9 +5,9 @@ import discord
 from loguru import logger
 from tqdm.asyncio import tqdm
 
-from repost_bot.database import Session
-from repost_bot.processor import MessageProcessor
-from repost_bot.settings import settings
+from app.database import Session
+from app.processor import MessageProcessor
+from app.settings import settings
 
 warnings.filterwarnings("ignore", category=DeprecationWarning)
 

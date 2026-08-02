@@ -7,9 +7,15 @@ ENV UV_PROJECT_ENVIRONMENT=/opt/.venv
 WORKDIR /opt
 COPY ./pyproject.toml ./uv.lock* ./
 RUN --mount=type=cache,target=/root/.cache/uv \
-    uv sync --no-dev --no-install-project 
+    uv sync --no-dev --no-install-project
+
 
 FROM dependencies AS dev
+# Install curl and ffmpeg for image/video processing
+RUN --mount=type=cache,target=/var/cache/apt,sharing=locked \
+    --mount=type=cache,target=/var/lib/apt/lists,sharing=locked \
+    apt-get update && apt-get install -y --no-install-recommends \
+    curl ffmpeg
 RUN --mount=type=cache,target=/root/.cache/uv \
     uv sync
 ENV PATH="/opt/.venv/bin:$PATH"
@@ -19,7 +25,7 @@ CMD ["sleep", "infinity"]
 
 FROM dependencies AS build
 # This copies the package, including the migrations folder inside it
-COPY ./repost_bot ./repost_bot
+COPY ./app ./app
 COPY ./alembic.ini ./alembic.ini
 RUN --mount=type=cache,target=/root/.cache/uv \
     uv sync --no-dev --frozen --no-editable
@@ -29,6 +35,11 @@ FROM python:3.14-slim AS production
 COPY --from=build /opt/.venv /opt/.venv
 # Bring over the alembic.ini from the build context
 COPY --from=build /opt/alembic.ini /app/alembic.ini
+# Install curl and ffmpeg for image/video processing
+RUN --mount=type=cache,target=/var/cache/apt,sharing=locked \
+    --mount=type=cache,target=/var/lib/apt/lists,sharing=locked \
+    apt-get update && apt-get install -y --no-install-recommends \
+    curl ffmpeg
 
 ENV PATH="/opt/.venv/bin:$PATH"
 ENV VIRTUAL_ENV="/opt/.venv"
@@ -37,4 +48,4 @@ WORKDIR /app
 
 COPY --chmod=755 ./entrypoint.sh ./
 ENTRYPOINT ["./entrypoint.sh"]
-CMD ["python", "-m", "repost_bot"]
+CMD ["python", "-m", "app"]
